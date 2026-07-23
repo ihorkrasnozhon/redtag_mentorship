@@ -13,7 +13,12 @@
     "prettier": "prettier --write \"**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,xml,yaml,yml}\"",
     "prettier:verify": "prettier --check \"**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,xml,yaml,yml}\"",
     "prepare": "husky || true",
-    "precommit": "lint-staged"
+    "precommit": "lint-staged",
+    "demo:apex-basics": "sf apex run --file scripts/apex/apexBasicsDemo.apex --target-org mentorshipDefault",
+    "demo:chained-queueables": "sf apex run --file scripts/apex/chainedQueueablesDemo.apex --target-org mentorshipDefault",
+    "demo:batch-in-batch": "sf apex run --file scripts/apex/batchInBatchDemo.apex --target-org mentorshipDefault",
+    "demo:scheduler": "sf apex run --file scripts/apex/schedulerDemo.apex --target-org mentorshipDefault",
+    "demo:integration-callout": "sf apex run --file scripts/apex/integrationCalloutDemo.apex --target-org mentorshipDefault"
   },
   "devDependencies": {
     "@lwc/eslint-plugin-lwc": "^3.1.0",

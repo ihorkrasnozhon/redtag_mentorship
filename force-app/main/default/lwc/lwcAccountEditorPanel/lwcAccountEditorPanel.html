@@ -1,0 +1,23 @@
+<template>
+    <lightning-card title="Publisher: Account Editor" icon-name="standard:edit_form">
+        <div class="slds-p-around_medium">
+            <lightning-combobox
+                label="Account"
+                options={accountOptions}
+                onchange={handleAccountSelect}
+            ></lightning-combobox>
+            <lightning-input
+                label="New name"
+                value={newName}
+                onchange={handleNewNameChange}
+                class="slds-m-top_small"
+            ></lightning-input>
+            <lightning-button
+                label="Save & Publish"
+                variant="brand"
+                onclick={handleSave}
+                class="slds-m-top_small"
+            ></lightning-button>
+        </div>
+    </lightning-card>
+</template>

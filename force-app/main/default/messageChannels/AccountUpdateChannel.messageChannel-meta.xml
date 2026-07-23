@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningMessageChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>Account Update Channel</masterLabel>
+    <isExposed>true</isExposed>
+    <description>Published whenever an Account is edited, so any subscribed component (not just a parent/child) can refresh - the bus-event pattern.</description>
+    <lightningMessageFields>
+        <fieldName>recordId</fieldName>
+        <description>Id of the Account that was updated.</description>
+    </lightningMessageFields>
+</LightningMessageChannel>

@@ -1,0 +1,16 @@
+<template>
+    <lightning-card title="Decorators: @wire and @track" icon-name="standard:apps">
+        <div class="slds-p-around_medium">
+            <p><strong>@wire property form</strong> - accounts loaded: {wiredAccountsCount}</p>
+            <p class="slds-text-body_small">
+                <strong>@wire function form</strong> - open the browser console to see it log on load.
+            </p>
+
+            <div class="slds-m-top_medium">
+                <p><strong>@track counter:</strong> {counter.value}</p>
+                <lightning-button label="Increment (@track)" onclick={increment}></lightning-button>
+                <p class="slds-text-body_small slds-m-top_x-small">Open the browser console to see this log too.</p>
+            </div>
+        </div>
+    </lightning-card>
+</template>

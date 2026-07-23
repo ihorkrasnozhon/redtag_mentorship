@@ -1,0 +1,15 @@
+<aura:component implements="flexipage:availableForAllPageTypes" access="global">
+    <!--
+        Aura/LWC interop demo: Aura can embed an LWC directly as a child
+        (one-way only - LWC can never host an Aura child).
+    -->
+    <aura:attribute name="greetingName" type="String" default="Aura Parent" />
+    <aura:attribute name="lastStatus" type="Boolean" default="false" />
+
+    <lightning:card title="Aura hosting an LWC child" iconName="standard:apps">
+        <div class="slds-p-around_medium">
+            <p>Last status reported by the LWC child: {!v.lastStatus}</p>
+            <c:lwcAuraChild greetingName="{!v.greetingName}" onstatuschange="{!c.handleStatusChange}" />
+        </div>
+    </lightning:card>
+</aura:component>

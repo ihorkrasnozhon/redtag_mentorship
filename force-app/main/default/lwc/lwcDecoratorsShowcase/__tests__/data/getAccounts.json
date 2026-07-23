@@ -1,0 +1,4 @@
+[
+    { "Id": "001000000000001AAA", "Name": "Acme Corp", "Industry": "Manufacturing", "AnnualRevenue": 500000 },
+    { "Id": "001000000000002AAA", "Name": "Globex Inc", "Industry": "Technology", "AnnualRevenue": 750000 }
+]

@@ -1,0 +1,13 @@
+<template>
+    <lightning-card title="Parent: Account List (filters, owns the data)" icon-name="standard:account">
+        <div class="slds-p-around_small">
+            <lightning-input label="Filter by name" onchange={handleNameFilterChange}></lightning-input>
+
+            <template lwc:if={error}>
+                <p class="slds-text-color_error">Error loading accounts.</p>
+            </template>
+
+            <c-lwc-child-account-card accounts={filteredAccounts}></c-lwc-child-account-card>
+        </div>
+    </lightning-card>
+</template>

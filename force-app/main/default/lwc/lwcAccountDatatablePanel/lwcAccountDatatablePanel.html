@@ -1,0 +1,12 @@
+<template>
+    <lightning-card title="Subscriber: Account Datatable" icon-name="standard:related_list">
+        <div class="slds-p-around_medium">
+            <lightning-datatable
+                key-field="Id"
+                data={accounts}
+                columns={columns}
+                hide-checkbox-column
+            ></lightning-datatable>
+        </div>
+    </lightning-card>
+</template>

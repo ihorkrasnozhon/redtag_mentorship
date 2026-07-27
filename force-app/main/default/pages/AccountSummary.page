@@ -1,0 +1,40 @@
+<apex:page standardController="Account" extensions="LwcAccountController" renderAs="pdf" >
+<!-- Begin Default Content REMOVE THIS -->
+<html>
+    <body>
+        <h1>{!Account.Name} — Summary</h1>
+        <h2>Account Details</h2>
+            <p><strong>Phone:</strong> {!Account.Phone}</p>
+            <p><strong>Industry:</strong> {!Account.Industry}</p>
+            <p><strong>Annual Revenue:</strong> {!Account.AnnualRevenue}</p>
+        <h2>Contacts</h2>
+        <apex:pageBlock>  
+        <apex:outputPanel rendered="{!hasContacts}">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                </tr>
+            </thead>
+            <tbody>
+                <apex:repeat value="{!Account.Contacts}" var="con">
+                    <tr>
+                        <td>{!con.Name}</td>
+                        <td>{!con.Email}</td>
+                        <td>{!con.Phone}</td>
+                    </tr>
+                </apex:repeat>
+            </tbody>
+        </table>
+        </apex:outputPanel>
+
+        <apex:outputPanel rendered="{!NOT(hasContacts)}">
+        <p>No contacts found for this account.</p>
+        </apex:outputPanel>
+        </apex:pageBlock>  
+    </body>
+</html>
+<!-- End Default Content REMOVE THIS -->
+</apex:page>

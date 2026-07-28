@@ -1,4 +1,5 @@
-import { LightningElement, api } from 'lwc';
+import { LightningElement, api, wire } from 'lwc';
+
 
 const COLUMNS = [
     { label: 'Name', fieldName: 'Name' },
@@ -7,7 +8,6 @@ const COLUMNS = [
 export default class LwcChildAccountCard extends LightningElement {
     columns = COLUMNS;
     _contacts = [];
-
     @api
     get contacts() {
         return this._contacts;
@@ -16,4 +16,5 @@ export default class LwcChildAccountCard extends LightningElement {
     set contacts(value) {
         this._contacts = value ? [...value] : [];
     }
+
 }

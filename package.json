@@ -13,7 +13,16 @@
     "prettier": "prettier --write \"**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,xml,yaml,yml}\"",
     "prettier:verify": "prettier --check \"**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,xml,yaml,yml}\"",
     "prepare": "husky || true",
+<<<<<<< HEAD
     "precommit": "lint-staged"
+=======
+    "precommit": "lint-staged",
+    "demo:apex-basics": "sf apex run --file scripts/apex/apexBasicsDemo.apex --target-org mentorshipOrg",
+    "demo:chained-queueables": "sf apex run --file scripts/apex/chainedQueueablesDemo.apex --target-org mentorshipOrg",
+    "demo:batch-in-batch": "sf apex run --file scripts/apex/batchInBatchDemo.apex --target-org mentorshipOrg",
+    "demo:scheduler": "sf apex run --file scripts/apex/schedulerDemo.apex --target-org mentorshipOrg",
+    "demo:integration-callout": "sf apex run --file scripts/apex/integrationCalloutDemo.apex --target-org mentorshipOrg"
+>>>>>>> ac62503 (Homework 1 done)
   },
   "devDependencies": {
     "@lwc/eslint-plugin-lwc": "^3.1.0",

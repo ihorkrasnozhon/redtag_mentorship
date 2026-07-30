@@ -1,0 +1,12 @@
+<template>
+    <lightning-card title="Child: Contacts Table (display only)" icon-name="standard:accounts_list">
+        <div class="slds-p-around_small">
+            <lightning-datatable
+                key-field="Id"
+                data={contacts}
+                columns={columns}
+                hide-checkbox-column
+            ></lightning-datatable>
+        </div>
+    </lightning-card>
+</template>

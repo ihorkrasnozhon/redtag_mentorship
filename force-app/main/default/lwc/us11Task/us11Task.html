@@ -1,0 +1,13 @@
+<template>
+    <lightning-card title="Parent: Contacts List (filters, owns the data)" icon-name="standard:account">
+        <div class="slds-p-around_small">
+            <lightning-input label="Filter by name" onchange={handleNameFilterChange}></lightning-input>
+
+            <template lwc:if={error}>
+                <p class="slds-text-color_error">{label.errorLoadingContacts}</p>
+            </template>
+
+            <c-us11-child-contact-card contacts={filteredContacts}></c-us11-child-contact-card>
+        </div>
+    </lightning-card>
+</template>

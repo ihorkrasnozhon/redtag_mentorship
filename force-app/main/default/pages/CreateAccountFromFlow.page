@@ -1,0 +1,3 @@
+<apex:page standardController="Account" >
+<flow:interview name="Account_Creation" finishLocation="{!URLFOR('/001/o')}"/>
+</apex:page>

@@ -2,6 +2,8 @@ import { LightningElement, wire, api } from 'lwc';
 import getContacts from '@salesforce/apex/LwcAccountController.getContacts';
 import {refreshApex} from '@salesforce/apex';
 import { subscribe, unsubscribe } from 'lightning/empApi';
+import errorLoadingContacts from '@salesforce/label/c.Error_loading_contacts';
+
 
 export default class LwcParentAccountList extends LightningElement {
     @api recordId;
@@ -10,6 +12,9 @@ export default class LwcParentAccountList extends LightningElement {
     error;
     nameFilter = '';
     channelName = '/data/ContactChangeEvent';
+    label = {
+        errorLoadingContacts
+    };
 
     connectedCallback() {
         subscribe(this.channelName, -1, () => {refreshApex(this.wiredContactsResult);});

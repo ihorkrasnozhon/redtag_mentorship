@@ -1,5 +1,6 @@
 import { LightningElement, wire } from 'lwc';
 import getAccounts from '@salesforce/apex/LwcAccountController.getAccounts';
+import errorLoadingAccounts from '@salesforce/label/c.Error_loading_accounts';
 
 /**
  * PARENT. Owns the @wire, the full unfiltered list, and the filter text.
@@ -13,6 +14,9 @@ export default class LwcParentAccountList extends LightningElement {
     error;
     nameFilter = '';
     industryFilter = '';
+    label = {
+        errorLoadingAccounts
+    };
 
     @wire(getAccounts)
     wiredAccounts(result) {

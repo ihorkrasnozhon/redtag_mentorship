@@ -22,7 +22,7 @@ public with sharing class LwcAccountController {
             throw new AuraHandledException('Account name cannot be blank.');
         }
         Account acc = new Account(Id = accountId, Name = newName);
-        update as user acc;
+        update acc;
     }
 
     @AuraEnabled(cacheable = true)

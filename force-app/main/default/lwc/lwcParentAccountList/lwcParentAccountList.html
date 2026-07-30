@@ -6,7 +6,7 @@
 
 
             <template lwc:if={error}>
-                <p class="slds-text-color_error">Error loading accounts.</p>
+                <p class="slds-text-color_error">{label.errorLoadingAccounts}</p>
             </template>
 
             <c-lwc-child-account-card accounts={filteredAccounts}></c-lwc-child-account-card>

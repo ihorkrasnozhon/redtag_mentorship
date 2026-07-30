@@ -4,7 +4,7 @@
             <lightning-input label="Filter by name" onchange={handleNameFilterChange}></lightning-input>
 
             <template lwc:if={error}>
-                <p class="slds-text-color_error">Error loading contacts.</p>
+                <p class="slds-text-color_error">{label.errorLoadingContacts}</p>
             </template>
 
             <c-us11-child-contact-card contacts={filteredContacts}></c-us11-child-contact-card>

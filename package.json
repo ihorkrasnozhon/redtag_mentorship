@@ -4,6 +4,8 @@
   "version": "1.0.0",
   "description": "Salesforce App",
   "scripts": {
+    "demo:schedule": "sf apex run --file scripts/apex/schedule_jobs.apex",
+    "demo:unschedule": "sf apex run --file scripts/apex/unschedule_jobs.apex",
     "lint": "eslint **/{aura,lwc}/**/*.js",
     "test": "npm run test:unit",
     "test:unit": "sfdx-lwc-jest",

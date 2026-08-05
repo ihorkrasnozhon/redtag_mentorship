@@ -1,11 +1,35 @@
 public without sharing class EngagementMemberSharingService {
     
-    public static void handleStaffingUpsert(List<Engagement_Member__c> newEngagementList) {
-        sharingEngagementRecords(newEngagementList);
+    public static void handleStaffingInsert(List<Engagement_Member__c> newEngagementList) {
+        createEngagementRecords(newEngagementList);
     }
 
     public static void handleStaffingDelete(List<Engagement_Member__c> newEngagementList) {
         deleteEngagementRecords(newEngagementList);
+    }
+
+    public static void handleStaffingUpdate(List<Engagement_Member__c> newEngagementList, Map<Id, Engagement_Member__c> oldEngagementMap) {
+        updateEngagementRecords(newEngagementList, oldEngagementMap);
+    }
+
+    public static void updateEngagementRecords(List<Engagement_Member__c> newEngagementList, Map<Id, Engagement_Member__c> oldEngagementMap) {
+        if(newEngagementList.isEmpty()){
+            return;
+        }
+
+        List<Engagement_Member__c> membersToDeleteShares = new List<Engagement_Member__c>();
+        List<Engagement_Member__c> membersToAddShares = new List<Engagement_Member__c>();
+
+        for (Engagement_Member__c newMember: newEngagementList) {
+            Engagement_Member__c oldMember = oldEngagementMap.get(newMember.Id);
+
+            if(newMember.User__c!=oldMember.User__c || newMember.Access_Level__c != oldMember.Access_Level__c) {
+                membersToDeleteShares.add(oldMember);
+                membersToAddShares.add(newMember);
+            }
+        }
+        deleteEngagementRecords(membersToDeleteShares);
+        createEngagementRecords(membersToAddShares);
     }
 
     private static void deleteEngagementRecords(List<Engagement_Member__c> newEngagementList) {
@@ -33,7 +57,7 @@ public without sharing class EngagementMemberSharingService {
         }
     }
 
-    private static void sharingEngagementRecords(List<Engagement_Member__c> newEngagementList) {
+    private static void createEngagementRecords(List<Engagement_Member__c> newEngagementList) {
         if(newEngagementList.isEmpty()){
             return;
         }

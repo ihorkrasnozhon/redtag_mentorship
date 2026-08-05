@@ -1,8 +1,7 @@
 public with sharing class DeliveryIntegrationService {
 
-    @future(callout=true)
     public static void sendEngagementToDeliveryAsync(Set<Id> engagementIds) {
-        sendEngagementToDelivery(engagementIds);
+        System.enqueueJob( new SendEngagementQueueable(engagementIds));
     }
 
     public static void sendEngagementToDelivery(Set<Id> engagementIds) {
@@ -15,29 +14,13 @@ public with sharing class DeliveryIntegrationService {
         List<Engagement__c> engagementsToUpdate = new List<Engagement__c>();
 
         for (Engagement__c eng : engagementsToSend) {
-            Map<String, Object> payload = new Map<String, Object>();
-            payload.put('Name', eng.Name);
-            //payload.put('Sales_Engagement_Id__c', eng.Id); 
-            
-            if (eng.Flow_Created_Accounts_Count__c != null) {
-                payload.put('Flow_Created_Accounts_Count__c', eng.Flow_Created_Accounts_Count__c);
-            }
-            if (eng.Total_Accounts_Count__c != null) {
-                payload.put('Total_Accounts_Count__c', eng.Total_Accounts_Count__c);
-            }
-
+            EngagementRequestDTO payload = new EngagementRequestDTO(eng);
             String jsonBody = JSON.serialize(payload);
 
-            HttpRequest req = new HttpRequest();
-            req.setEndpoint('callout:Delivery_Org_API/services/data/v60.0/sobjects/Engagement__c/Sales_Engagement_Id__c/' + eng.Id);
-            req.setMethod('PATCH');
-            req.setHeader('Content-Type', 'application/json');
-            req.setBody(jsonBody);
+            HttpResponse res = DeliveryCalloutService.sendEngagement(eng.Id, jsonBody);
 
-            Http http = new Http();
             Engagement__c recordToUpdate = new Engagement__c(Id = eng.Id);
 
-            HttpResponse res = http.send(req);
 
             if (res.getStatusCode() == 200 || res.getStatusCode() == 201) {
                     recordToUpdate.Last_Sync_Status__c = 'Delivered';
@@ -53,23 +36,18 @@ public with sharing class DeliveryIntegrationService {
             System.debug('RESPONSE BODY: ' + res.getBody());
 
             engagementsToUpdate.add(recordToUpdate);
-            update engagementsToUpdate;
         }
+        
+        update engagementsToUpdate;
     }
 
     @InvocableMethod(label='Get Staffing Status from Delivery')
     public static List<String> getStaffingStatusFromDelivery(List<Id> engagementIds) {
         Id engagementId = engagementIds[0];
-        HttpRequest req = new HttpRequest();
-        req.setEndpoint('callout:Delivery_Org_API/services/data/v60.0/sobjects/Engagement__c/Sales_Engagement_Id__c/' 
-                        + engagementId + '?fields=Staffing_Status__c');
-        req.setMethod('GET');
-        req.setHeader('Accept', 'application/json');
-
-        Http http = new Http();
+        
 
         try {
-            HttpResponse res = http.send(req);
+            HttpResponse res = DeliveryCalloutService.getStaffingStatus(engagementId);
 
             if (res.getStatusCode() == 200 || res.getStatusCode() == 201) {
                 Map<String, Object> responseMap = (Map<String, Object>) JSON.deserializeUntyped(res.getBody());
@@ -109,6 +87,3 @@ public with sharing class DeliveryIntegrationService {
         update eng;
     }
 }
-
-
-//TODO action for sending engagement
